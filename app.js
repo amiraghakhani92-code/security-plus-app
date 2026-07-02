@@ -28,23 +28,32 @@ function getCard(num){
 }
 
 let speakingBtn = null;
+function stopSpeaking(){
+  try { window.speechSynthesis.cancel(); } catch(e){}
+  if(speakingBtn){
+    speakingBtn.textContent = '🔊';
+    speakingBtn.classList.remove('speaking');
+  }
+  speakingBtn = null;
+}
 function speak(text, e){
   if(e) e.stopPropagation();
   const btn = e ? e.currentTarget : null;
+  const wasSameBtn = (speakingBtn === btn) && speakingBtn !== null;
+  // Always stop whatever is currently playing first
+  const isSpeaking = window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+  stopSpeaking();
+  // If the same button that was playing is pressed again -> just stop (toggle off)
+  if(wasSameBtn){ return; }
+  // Otherwise start new speech
   try {
-    // If currently speaking and same button pressed -> stop (toggle off)
-    if(speechSynthesis.speaking || speechSynthesis.pending){
-      speechSynthesis.cancel();
-      if(speakingBtn){ speakingBtn.textContent='🔊'; speakingBtn.classList.remove('speaking'); }
-      // If it was a different button, start the new one; if same, just stop
-      if(speakingBtn === btn){ speakingBtn=null; return; }
-    }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US'; u.rate = 0.9;
     if(btn){ btn.textContent='⏹'; btn.classList.add('speaking'); speakingBtn=btn; }
     u.onend = () => { if(btn){ btn.textContent='🔊'; btn.classList.remove('speaking'); } if(speakingBtn===btn) speakingBtn=null; };
-    u.onerror = u.onend;
-    speechSynthesis.speak(u);
+    u.onerror = () => { if(btn){ btn.textContent='🔊'; btn.classList.remove('speaking'); } if(speakingBtn===btn) speakingBtn=null; };
+    // Small delay lets cancel() fully clear the queue on mobile browsers
+    setTimeout(()=>{ try { window.speechSynthesis.speak(u); } catch(err){} }, 120);
   } catch(err){}
 }
 
@@ -230,6 +239,7 @@ function openDomain(d){
 }
 
 function goHome(){
+  stopSpeaking();
   if(examTimerInterval){ clearInterval(examTimerInterval); examTimerInterval=null; }
   document.getElementById('domainView').classList.add('hidden');
   document.getElementById('examView').classList.add('hidden');
@@ -239,6 +249,7 @@ function goHome(){
 }
 
 function switchMode(mode){
+  stopSpeaking();
   currentMode = mode;
   document.getElementById('tabLearn').classList.toggle('active', mode==='learn');
   document.getElementById('tabLeitner').classList.toggle('active', mode==='leitner');
@@ -393,6 +404,7 @@ function hideAllViews(){
 }
 
 function showExamHub(){
+  stopSpeaking();
   if(examTimerInterval){ clearInterval(examTimerInterval); examTimerInterval=null; }
   hideAllViews();
   const v = document.getElementById('examView');

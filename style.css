@@ -190,6 +190,41 @@ header p { color:var(--muted); font-size:calc(12px * var(--fontScale)); margin-t
 .lbox .l { font-size:9px; opacity:.85; }
 .lbox.b1{background:var(--b1)}.lbox.b2{background:var(--b2)}.lbox.b3{background:var(--b3)}.lbox.b4{background:var(--b4)}.lbox.b5{background:var(--b5)}
 
+/* New Leitner panel */
+.leitner-panel { background:linear-gradient(160deg,var(--card),var(--card2)); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.05); }
+.lp-title { font-size:calc(15px * var(--fontScale)); margin-bottom:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.lp-title .en { font-size:calc(12px * var(--fontScale)); color:var(--muted); font-weight:normal; }
+/* Bar chart */
+.leitner-chart { display:flex; gap:8px; align-items:flex-end; height:150px; padding:10px 0; margin-bottom:12px; }
+.lc-col { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; }
+.lc-bar-wrap { flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center; }
+.lc-bar { width:80%; min-height:4px; border-radius:6px 6px 0 0; position:relative; transition:height .6s cubic-bezier(.2,.8,.2,1); box-shadow:0 2px 8px rgba(0,0,0,.3); display:flex; align-items:flex-start; justify-content:center; }
+.lc-val { position:absolute; top:-20px; font-size:calc(13px * var(--fontScale)); font-weight:700; color:var(--text); }
+.lc-label { font-size:calc(10px * var(--fontScale)); margin-top:8px; text-align:center; font-weight:600; }
+.lc-label-en { font-size:calc(8px * var(--fontScale)); color:var(--muted); text-align:center; }
+.leitner-numbers { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.ln-item { font-size:calc(11px * var(--fontScale)); padding:4px 10px; border-radius:20px; border:1.5px solid; background:var(--card); }
+.ln-item b { color:var(--text); }
+/* Coach box */
+.coach-box { display:flex; gap:12px; background:linear-gradient(135deg, rgba(91,155,255,.12), rgba(157,124,255,.08)); border-radius:12px; padding:14px; margin:14px 0; border:1px solid rgba(91,155,255,.2); }
+.coach-icon { font-size:28px; flex-shrink:0; }
+.coach-text { flex:1; }
+.coach-advice { font-size:calc(13px * var(--fontScale)); line-height:1.7; }
+.coach-predict { margin-top:10px; padding-top:10px; border-top:1px dashed rgba(255,255,255,.15); font-size:calc(12px * var(--fontScale)); line-height:1.7; }
+.coach-predict .en, .coach-advice .en { display:block; color:var(--muted); font-size:calc(11px * var(--fontScale)); direction:ltr; text-align:left; margin-top:4px; }
+/* Session size buttons */
+.ses-sizes { display:flex; flex-wrap:wrap; gap:8px; }
+.ses-size { flex:1; min-width:80px; padding:14px 10px; border-radius:12px; border:2px solid var(--accent); background:var(--card); color:var(--text); cursor:pointer; font-size:calc(13px * var(--fontScale)); font-weight:600; transition:.2s; }
+.ses-size:hover { background:var(--accent); color:#fff; transform:translateY(-2px); }
+.all-mastered { text-align:center; color:var(--green); margin-top:14px; font-size:calc(13px * var(--fontScale)); }
+/* Session progress bar */
+.leitner-session-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.ses-exit { background:var(--card2); border:none; color:var(--muted); padding:6px 12px; border-radius:8px; cursor:pointer; font-size:12px; }
+.ses-exit:hover { color:var(--red); }
+.ses-progress-txt { font-size:calc(13px * var(--fontScale)); font-weight:700; color:var(--accent); }
+.ses-progress { height:6px; background:var(--card2); border-radius:3px; overflow:hidden; margin-bottom:14px; }
+.ses-progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:3px; transition:width .4s; }
+
 .flashcard { background:linear-gradient(160deg, var(--card), var(--card2)); border-radius:20px; padding:22px; box-shadow:0 16px 48px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.06); perspective:1000px; }
 .fc-header { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--muted); margin-bottom:14px; }
 .fc-box-badge { background:var(--card2); padding:4px 10px; border-radius:20px; }
